@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 MiniSocial - Parte 4: Interacciones sociales
-Fundamentos de Programación - Prof. Carlos Ogando
+Fundamentos de Programación
 
 Aquí están los likes, los comentarios y seguir / dejar de seguir.
 Todo se guarda en archivos Parquet:
@@ -18,7 +18,7 @@ users.parquet y posts.parquet los manejan mis compañeros; aquí solo se leen
 para comprobar que el usuario o la publicación existen.
 
 Pandas se usa únicamente para leer y escribir el Parquet. La lógica
-(búsqueda, conteo, validaciones) está hecha a mano con listas y diccionarios.
+(búsqueda, conteo, validaciones).
 """
 
 import os
