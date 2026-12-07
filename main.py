@@ -1,5 +1,6 @@
 
 from perfiles import GestionPerfiles
+from registro_usuarios import ingreso_datos, login
 
 def menu_perfil(usuario_id):
 
