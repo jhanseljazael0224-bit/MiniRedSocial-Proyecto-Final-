@@ -1,23 +1,100 @@
 
 from perfiles import GestionPerfiles
-from registro_usuarios import ingreso_datos, login
+from registro_usuarios import ingreso_datos, login, cerrar_sesion
 
+
+# Menu principal
+def terminal():
+
+    while True:
+
+        print("""
+        ===== MiniSocial =====
+
+        1. Registrar nuevo usuario
+        2. Iniciar sesion
+        3. Cerrar terminal
+        """)
+
+        opcion = input("Seleccione una opcion: ")
+
+        if opcion == "1":
+
+            ingreso_datos()
+
+        elif opcion == "2":
+
+            usuario_id = login()
+
+            if usuario_id is not None:
+
+                menu_usuario(usuario_id)
+
+        elif opcion == "3":
+
+            print("Cerrando terminal...")
+            break
+
+        else:
+
+            print("Opcion incorrecta.")
+
+
+# Menu despues de iniciar sesion
+def menu_usuario(usuario_id):
+
+    while usuario_id is not None:
+
+        print("""
+        ===== Menu de usuario =====
+
+        1. Gestion de perfiles
+        2. Publicaciones
+        3. Interacciones sociales
+        4. Cerrar sesion
+        """)
+
+        opcion = input("Seleccione una opcion: ")
+
+        if opcion == "1":
+
+            menu_perfil(usuario_id)
+
+        elif opcion == "2":
+
+            print("Publicaciones pendientes.")
+
+        elif opcion == "3":
+
+            print("Interacciones pendientes.")
+
+        elif opcion == "4":
+
+            usuario_id = cerrar_sesion()
+
+        else:
+
+            print("Opcion incorrecta.")
+
+
+# Gestion de perfiles
 def menu_perfil(usuario_id):
 
-    # Crear el objeto del usuario actual
     perfil = GestionPerfiles(usuario_id)
 
     while True:
 
-        print("\n========== GESTIÓN DE PERFILES ==========")
-        print("1. Visualizar mi perfil")
-        print("2. Editar mi perfil")
-        print("3. Ver mis publicaciones")
-        print("4. Consultar estadísticas")
-        print("5. Salir")
-        print("=========================================")
+        print("""
+        ===== Gestion de perfiles =====
 
-        opcion = input("Seleccione una opción: ")
+        1. Visualizar mi perfil
+        2. Editar mi perfil
+        3. Ver mis publicaciones
+        4. Consultar estadisticas
+        5. Volver
+        """)
+
+        opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
 
@@ -25,13 +102,8 @@ def menu_perfil(usuario_id):
 
         elif opcion == "2":
 
-            print("\n===== EDITAR PERFIL =====")
-
             nuevo_nombre = input("Nuevo nombre: ")
-
-            nueva_descripcion = input(
-                "Nueva descripción: "
-            )
+            nueva_descripcion = input("Nueva descripcion: ")
 
             perfil.editar_perfil(
                 nuevo_nombre,
@@ -48,20 +120,14 @@ def menu_perfil(usuario_id):
 
         elif opcion == "5":
 
-            print("Saliendo de Gestión de Perfiles...")
             break
 
         else:
 
-            print("Opción incorrecta. Intente nuevamente.")
+            print("Opcion incorrecta.")
 
 
-# Prueba independiente del módulo
+# Ejecutar el programa
 if __name__ == "__main__":
 
-    usuario_actual = input(
-        "Introduzca el ID del usuario: "
-    )
-
-    menu_perfil(usuario_actual)
-
+    terminal()
