@@ -4,99 +4,77 @@ import hashlib
 import secrets
 import os
 
-
 from datetime import datetime
 
 
-# Clase para representar un usuario
 class Usuario:
 
     def __init__(self, nombre, apellido, correo, contrasena):
 
-        self.nombre = nombre
-        self.apellido = apellido
+        self.nombre = nombre + " " + apellido
         self.correo = correo
-
-        # Generamos un salt para cada usuario
         self.salt = secrets.token_hex(16)
-
-        # Convertimos la contraseña en un hash
         self.password_hash = generar_hash(contrasena, self.salt)
 
 
-# Funcion para proteger la contraseña
+# Proteger la contraseña
 def generar_hash(contrasena, salt):
-
-    contrasena_bytes = contrasena.encode()
-    salt_bytes = salt.encode()
 
     resultado = hashlib.pbkdf2_hmac(
         "sha256",
-        contrasena_bytes,
-        salt_bytes,
+        contrasena.encode(),
+        salt.encode(),
         600000
     )
 
-    hash_contrasena = resultado.hex()
-
-    return hash_contrasena
+    return resultado.hex()
 
 
-# Funcion para leer los usuarios registrados
+# Leer los usuarios registrados
 def leer_usuarios():
 
     if os.path.exists("users.parquet"):
+        return pd.read_parquet("users.parquet").to_dict("records")
 
-        usuarios = pd.read_parquet("users.parquet")
-
-    else:
-
-        usuarios = pd.DataFrame(columns=[
-            "user_id",
-            "name",
-            "email",
-            "password_hash",
-            "salt",
-            "bio",
-            "created_at"
-        ])
-
-    return usuarios
+    return []
 
 
-# Funcion para verificar si existe un correo
+# Verificar si el correo ya existe
 def validar_correo(correo):
 
     usuarios = leer_usuarios()
 
-    for email in usuarios["email"]:
+    for usuario in usuarios:
 
-        if correo == email.lower():
-
+        if usuario["email"].lower() == correo:
             return False
 
     return True
 
 
-# Funcion para guardar un usuario
+# Generar el ID del nuevo usuario
+def generar_id():
+
+    usuarios = leer_usuarios()
+
+    id_mayor = 0
+
+    for usuario in usuarios:
+
+        if usuario["user_id"] > id_mayor:
+            id_mayor = usuario["user_id"]
+
+    return id_mayor + 1
+
+
+# Guardar el usuario
 def guardar_usuario(usuario):
 
     usuarios = leer_usuarios()
 
-    # Asignamos un ID al nuevo usuario
-    if usuarios.empty:
-
-        usuario_id = 1
-
-    else:
-
-        usuario_id = int(usuarios["user_id"].max()) + 1
-
-    # Creamos un diccionario con los datos
     nuevo_usuario = {
-
-        "user_id": usuario_id,
-        "name": usuario.nombre + " " + usuario.apellido,
+        "user_id": generar_id(),
+        "name": usuario.nombre,
         "email": usuario.correo,
         "password_hash": usuario.password_hash,
         "salt": usuario.salt,
@@ -104,66 +82,61 @@ def guardar_usuario(usuario):
         "created_at": datetime.now().strftime("%Y-%m-%d")
     }
 
-    # Convertimos el diccionario en una tabla
-    nuevo_registro = pd.DataFrame([nuevo_usuario])
+    usuarios.append(nuevo_usuario)
 
-    # Unimos los usuarios anteriores con el nuevo
-    usuarios = pd.concat(
-        [usuarios, nuevo_registro],
-        ignore_index=True
-    )
+    tabla = pd.DataFrame(usuarios)
 
-    # Guardamos todos los usuarios
-    usuarios.to_parquet("users.parquet", index=False)
+    tabla.to_parquet("users.parquet", index=False)
 
     print("Usuario registrado correctamente.")
 
 
-# Funcion para solicitar los datos del usuario
+# Registrar un nuevo usuario
 def ingreso_datos():
 
     print("Ingrese datos del nuevo usuario")
 
     nombre = input("Nombre: ").strip()
     apellido = input("Apellido: ").strip()
-    correo = input("Correo: ").strip().lower()
 
-    # Verificamos que los datos no esten vacios
-    if nombre == "" or apellido == "" or correo == "":
+    # Validar el correo
+    while True:
 
-        print("Debe completar todos los campos.")
-        return
+        correo = input("Correo: ").strip().lower()
 
-    # Verificamos si el correo ya existe
-    if validar_correo(correo) == False:
+        if "@" not in correo or "." not in correo:
+            print("Correo invalido.")
 
-        print("Este correo ya esta registrado.")
-        return
+        elif validar_correo(correo):
+            break
 
-    contrasena = input("Contraseña: ")
+        else:
+            print("Este correo ya esta registrado.")
 
-    # Validamos la longitud de la contraseña
-    if len(contrasena) < 8:
+    # Validar la contraseña
+    while True:
 
-        print("La contraseña debe tener minimo 8 caracteres.")
-        return
+        contrasena = input("Contraseña: ")
 
-    confirmar = input("Confirmar contraseña: ")
+        if len(contrasena) < 8:
+            print("Debe tener minimo 8 caracteres.")
 
-    # Verificamos que las contraseñas coincidan
-    if contrasena != confirmar:
+        else:
 
-        print("Las contraseñas no coinciden.")
-        return
+            confirmar = input("Confirmar contraseña: ")
 
-    # Creamos el objeto usuario
+            if contrasena == confirmar:
+                break
+
+            else:
+                print("Las contraseñas no coinciden.")
+
     usuario = Usuario(nombre, apellido, correo, contrasena)
 
-    # Guardamos el objeto
     guardar_usuario(usuario)
 
 
-# Funcion para iniciar sesion
+# Iniciar sesion
 def login():
 
     print("Inicio de sesion")
@@ -173,107 +146,28 @@ def login():
 
     usuarios = leer_usuarios()
 
-    # Recorremos los usuarios registrados
-    for indice in range(len(usuarios)):
+    for usuario in usuarios:
 
-        usuario = usuarios.iloc[indice]
+        if usuario["email"].lower() == correo:
 
-        # Buscamos el correo ingresado
-        if correo == usuario["email"].lower():
+            salt = usuario["salt"]
 
-            salt_guardado = usuario["salt"]
+            hash_ingresado = generar_hash(contrasena, salt)
 
-            hash_guardado = usuario["password_hash"]
+            if hash_ingresado == usuario["password_hash"]:
 
-            # Generamos el hash de la contraseña ingresada
-            hash_ingresado = generar_hash(
-                contrasena,
-                salt_guardado
-            )
+                print("Bienvenido", usuario["name"])
 
-            # Comparamos ambas contraseñas mediante sus hashes
-            if hash_ingresado == hash_guardado:
-
-                print("Bienvenido,", usuario["name"])
-
-                return int(usuario["user_id"])
+                return usuario["user_id"]
 
     print("Correo o contraseña incorrectos.")
 
     return None
 
 
-# Funcion para cerrar sesion
+# Cerrar sesion
 def cerrar_sesion():
 
     print("Sesion cerrada correctamente.")
 
     return None
-
-
-# Menu despues de iniciar sesion
-def menu_usuario(usuario_id):
-
-    while usuario_id != None:
-
-        print("""
-        1. Ver ID del usuario
-        2. Cerrar sesion
-        """)
-
-        opcion = input("Seleccione una opcion: ")
-
-        if opcion == "1":
-
-            print("ID del usuario:", usuario_id)
-
-        elif opcion == "2":
-
-            usuario_id = cerrar_sesion()
-
-        else:
-
-            print("Opcion incorrecta.")
-
-
-# Menu principal
-def opciones():
-
-    while True:
-
-        print("""
-        ===== MiniSocial =====
-
-        1. Nuevo usuario
-        2. Login
-        3. Cerrar terminal
-        """)
-
-        opcion = input("Seleccione una opcion: ")
-
-        if opcion == "1":
-
-            ingreso_datos()
-
-        elif opcion == "2":
-
-            usuario_id = login()
-
-            if usuario_id != None:
-
-                menu_usuario(usuario_id)
-
-        elif opcion == "3":
-
-            print("Cerrando terminal...")
-            break
-
-        else:
-
-            print("Opcion incorrecta.")
-
-
-# Iniciar el programa
-if __name__ == "__main__":
-
-    opciones()
