@@ -1,6 +1,7 @@
 
 from perfiles import GestionPerfiles
 from registro_usuarios import ingreso_datos, login, cerrar_sesion
+from publicaciones import menu_publicaciones
 
 
 # Menu principal
@@ -62,7 +63,7 @@ def menu_usuario(usuario_id):
 
         elif opcion == "2":
 
-            print("Publicaciones pendientes.")
+            menu_publicaciones(usuario_id)
 
         elif opcion == "3":
 
