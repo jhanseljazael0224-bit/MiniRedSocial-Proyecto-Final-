@@ -2,6 +2,7 @@
 from perfiles import GestionPerfiles
 from registro_usuarios import ingreso_datos, login, cerrar_sesion
 from publicaciones import menu_publicaciones
+from feed import menu_feed
 
 
 # Menu principal
@@ -53,6 +54,7 @@ def menu_usuario(usuario_id):
         2. Publicaciones
         3. Interacciones sociales
         4. Cerrar sesion
+        5. Feed y busqueda
         """)
 
         opcion = input("Seleccione una opcion: ")
@@ -71,7 +73,12 @@ def menu_usuario(usuario_id):
 
         elif opcion == "4":
 
-            usuario_id = cerrar_sesion()
+            cerrar_sesion()
+            break
+        
+        elif opcion == "5":
+
+            menu_feed()
 
         else:
 
