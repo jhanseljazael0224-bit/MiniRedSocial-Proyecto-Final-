@@ -1,3 +1,21 @@
+# ============================================================
+# MINISOCIAL - SISTEMA DE PUBLICACIONES
+# Desarrollado por: Richard Cabrera Pennard
+#
+# Mi parte del proyecto consiste en permitir que los usuarios
+# puedan crear, visualizar, editar y eliminar publicaciones.
+#
+# Estas cuatro operaciones se conocen como CRUD:
+# Create: Crear.
+# Read: Leer.
+# Update: Actualizar.
+# Delete: Eliminar.
+
+# Para desarrollar este modulo utilizamos clases, objetos,
+# funciones, listas, diccionarios, ciclos, condicionales,
+# algoritmos de busqueda y almacenamiento en archivos Parquet.
+# ============================================================
+
 import os
 from datetime import datetime
 
