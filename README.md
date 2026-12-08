@@ -102,7 +102,8 @@ Proyecto académico en etapa final de integración y pruebas. El módulo de inte
 
 **Proyecto final:** MiniSocial.
 
-**Creadores** 
+**Creadores**
+
 • Jhansel Ureña: 2026-1397
 
 • Prandy Pérez: 2026-1421
