@@ -51,6 +51,29 @@ def validar_correo(correo):
 
     return True
 
+def formato_correo(correo):
+
+    if correo.count("@") != 1:
+        return False
+
+    if " " in correo:
+        return False
+
+    partes = correo.split("@")
+
+    nombre = partes[0]
+    dominio = partes[1]
+
+    if nombre == "" or dominio == "":
+        return False
+
+    if "." not in dominio:
+        return False
+
+    if dominio.startswith(".") or dominio.endswith("."):
+        return False
+
+    return True
 
 # Generar el ID del nuevo usuario
 def generar_id():
@@ -92,47 +115,75 @@ def guardar_usuario(usuario):
 
 
 # Registrar un nuevo usuario
+
 def ingreso_datos():
 
     print("Ingrese datos del nuevo usuario")
 
-    nombre = input("Nombre: ").strip()
-    apellido = input("Apellido: ").strip()
+    # Validar nombre
+    while True:
 
-    # Validar el correo
+        nombre = input("Nombre: ").strip()
+
+        if nombre.replace(" ", "").isalpha():
+            break
+
+        else:
+            print("Nombre invalido.")
+
+    # Validar apellido
+    while True:
+
+        apellido = input("Apellido: ").strip()
+
+        if apellido.replace(" ", "").isalpha():
+            break
+
+        else:
+            print("Apellido invalido.")
+
+    # Validar correo
     while True:
 
         correo = input("Correo: ").strip().lower()
 
-        if "@" not in correo or "." not in correo:
+        if correo == "":
+            print("El correo es obligatorio.")
+
+        elif not formato_correo(correo):
             print("Correo invalido.")
 
-        elif validar_correo(correo):
-            break
+        elif not validar_correo(correo):
+            print("Este correo pertenece a otro usuario.")
 
         else:
-            print("Este correo ya esta registrado.")
+            break
 
-    # Validar la contraseña
+    # Validar contraseña
     while True:
 
-        contrasena = input("Contraseña: ")
+        contrasena = input("Contrasena: ")
 
-        if len(contrasena) < 8:
+        if contrasena.strip() == "":
+            print("La contrasena es obligatoria.")
+
+        elif len(contrasena) < 8:
             print("Debe tener minimo 8 caracteres.")
 
         else:
 
-            confirmar = input("Confirmar contraseña: ")
+            confirmar = input("Confirmar contrasena: ")
 
             if contrasena == confirmar:
                 break
 
             else:
-                print("Las contraseñas no coinciden.")
+                print("Las contrasenas no coinciden.")
 
+    # Crear el objeto
     usuario = Usuario(nombre, apellido, correo, contrasena)
 
+    # Guardar el usuario
     guardar_usuario(usuario)
 
 
