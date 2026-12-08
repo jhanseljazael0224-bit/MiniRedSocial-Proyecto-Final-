@@ -17,7 +17,6 @@ def terminal():
         """)
 
         opcion = input("Seleccione una opcion: ")
-
         if opcion == "1":
 
             ingreso_datos()
