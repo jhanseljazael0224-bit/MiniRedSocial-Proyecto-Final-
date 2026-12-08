@@ -1,3 +1,21 @@
+# ============================================================
+# MINISOCIAL - SISTEMA DE FEED Y BUSQUEDA
+# Desarrollado por: Richard Cabrera Pennard
+#
+# Mi parte del proyecto tambien consiste en permitir que los
+# usuarios puedan ver y buscar las publicaciones de los demas.
+#
+# Este modulo permite realizar las siguientes operaciones:
+# Ver todas las publicaciones.
+# Ordenar las publicaciones por fecha.
+# Filtrar publicaciones por usuario.
+# Buscar publicaciones por palabras clave.
+#
+# Para desarrollar este modulo utilizamos funciones, listas,
+# diccionarios, ciclos, condicionales, funciones lambda,
+# algoritmos de busqueda y ordenamiento de publicaciones.
+# ============================================================
+
 """Sistema de feed y busqueda de MiniSocial."""
 
 from publicaciones import leer_publicaciones
