@@ -101,3 +101,9 @@ Proyecto académico en etapa final de integración y pruebas. El módulo de inte
 **Profesor:** Carlos B. Ogando M.
 
 **Proyecto final:** MiniSocial.
+
+**Creadores** 
+• Jhansel Ureña: 2026-1397 
+• Prandy Pérez: 2026-1421 
+• Miguel Soto: 2026-1424 
+• Richard Cabrera Pennard: 2024-1769
