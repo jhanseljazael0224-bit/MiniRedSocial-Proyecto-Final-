@@ -3,6 +3,7 @@ from perfiles import GestionPerfiles
 from registro_usuarios import ingreso_datos, login, cerrar_sesion
 from publicaciones import menu_publicaciones
 from feed import menu_feed
+from interacciones import menu_interacciones
 
 
 # Menu principal
@@ -69,7 +70,7 @@ def menu_usuario(usuario_id):
 
         elif opcion == "3":
 
-            print("Interacciones pendientes.")
+            menu_interacciones(usuario_id)
 
         elif opcion == "4":
 
