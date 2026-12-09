@@ -111,4 +111,5 @@ Proyecto académico en etapa final de integración y pruebas. El módulo de inte
 • Miguel Soto: 2026-1424
 
 • Richard Cabrera Pennard: 2024-1769
+
 (Publicaciones y Feed) (Usuario de github Rich4rdCP)
